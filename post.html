@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更年期健康衛教後測問卷</title>
+  <style>
+    :root {
+      --ink: #263238;
+      --muted: #68768a;
+      --brand: #6f75a8;
+      --brand-dark: #555d95;
+      --cream: #fbfaf7;
+      --panel: #ffffff;
+      --line: #e5e7ee;
+      --accent: #b89b78;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(184,155,120,.20), transparent 24rem),
+        radial-gradient(circle at 90% 80%, rgba(111,117,168,.16), transparent 28rem),
+        var(--cream);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+    .shell { width: min(760px, calc(100% - 32px)); margin: 40px auto 72px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 38px 30px;
+      border-radius: 24px 24px 8px 8px;
+      color: white;
+      background: linear-gradient(135deg, #6d719f, #9693ad);
+      box-shadow: 0 16px 36px rgba(78,82,125,.16);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -95px;
+      width: 230px;
+      height: 230px;
+      border: 32px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+    }
+    h1 { position: relative; z-index: 1; margin: 0 0 8px; font-size: clamp(28px,5vw,42px); letter-spacing: .02em; }
+    .subtitle { position: relative; z-index: 1; margin: 0; opacity: .88; }
+    .test-link {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      margin-top: 18px;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.7);
+    }
+    .progress-wrap { height: 8px; background: #ebeaf1; border-radius: 0 0 8px 8px; overflow: hidden; }
+    .progress { width: 0; height: 100%; background: var(--accent); transition: width .25s ease; }
+    form { margin-top: 18px; }
+    .card {
+      margin-bottom: 14px;
+      padding: 28px 32px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(63,67,94,.06);
+    }
+    .card h2 { margin: 0 0 18px; font-size: 20px; line-height: 1.55; }
+    .number {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-right: 8px;
+      border-radius: 50%;
+      color: white;
+      background: var(--brand);
+      font-size: 16px;
+      vertical-align: 2px;
+    }
+    .options { display: grid; gap: 10px; }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .option:hover { border-color: #bbbddd; background: #fafaff; }
+    .option:has(input:checked) { border-color: var(--brand); background: #f4f4fb; box-shadow: 0 0 0 3px rgba(111,117,168,.08); }
+    input[type="radio"] { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--brand); flex: 0 0 auto; }
+    .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      color: white;
+      background: var(--brand);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--brand-dark); }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    .count { color: var(--muted); font-size: 14px; }
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 30px 32px;
+      border-radius: 18px;
+      background: #eef1f7;
+      border: 1px solid #dde2ef;
+    }
+    .result.show { display: block; }
+    .result h2 { margin-top: 0; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .secondary { color: var(--brand-dark); background: white; border: 1.5px solid #cfd3e7; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <h1>更年期健康衛教後測</h1>
+      <p class="subtitle">共 6 題・皆為單選，請依本次衛教後的理解作答。</p>
+      <a class="test-link" href="./index.html">&larr; 前往前測問卷</a>
+    </header>
+    <div class="progress-wrap" aria-hidden="true"><div id="progress" class="progress"></div></div>
+
+    <form id="survey">
+      <section class="card">
+        <h2><span class="number">1</span>經過本次衛教後，您對於更年期熱潮紅、盜汗或睡眠困擾的因應方式，下列哪一項最正確？</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="A" required><span>只能硬撐忍耐，反正時間到了就會好</span></label>
+          <label class="option"><input type="radio" name="q1" value="B"><span>可結合生活作息調整、必要時就醫評估，採取安全且合適的方式改善</span></label>
+          <label class="option"><input type="radio" name="q1" value="C"><span>只依賴單一偏方或保健食品即可，不需其他調整</span></label>
+          <label class="option"><input type="radio" name="q1" value="D"><span>仍然不清楚如何因應</span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="number">2</span>經過本次衛教後，關於更年期荷爾蒙治療與保健食品，您現在的看法是？</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="A" required><span>只要使用荷爾蒙治療就一定會致癌</span></label>
+          <label class="option"><input type="radio" name="q2" value="B"><span>保健食品可以取代醫師診斷與健康生活型態</span></label>
+          <label class="option"><input type="radio" name="q2" value="C"><span>荷爾蒙治療須經醫師專業評估利弊；保健食品僅屬輔助，應搭配均衡飲食與規律運動</span></label>
+          <label class="option"><input type="radio" name="q2" value="D"><span>仍無法分辨兩者差異</span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="number">3</span>經過本次衛教後，若發現骨密度偏低，您認為應採取哪一項行動？</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="A" required><span>暫時不回診，等以後不舒服再說</span></label>
+          <label class="option"><input type="radio" name="q3" value="B"><span>只靠單一營養品即可，不需要運動</span></label>
+          <label class="option"><input type="radio" name="q3" value="C"><span>安排回診追蹤，並落實安全適度的運動與營養攝取以維護骨骼健康</span></label>
+          <label class="option"><input type="radio" name="q3" value="D"><span>仍不清楚該如何處理</span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="number">4</span>經過本次衛教後，您對更年期情緒變化的理解最接近下列哪一項？</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="A" required><span>單純是個性變差或神經質，無法改善</span></label>
+          <label class="option"><input type="radio" name="q4" value="B"><span>身心與荷爾蒙變化皆可能影響情緒，透過正確認知與調適方法可逐步緩解</span></label>
+          <label class="option"><input type="radio" name="q4" value="C"><span>情緒問題完全無法透過溝通或調整改善</span></label>
+          <label class="option"><input type="radio" name="q4" value="D"><span>仍不了解更年期情緒變化的成因</span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="number">5</span>經過本次衛教後，您認為伴侶或家人在更年期階段可以如何提供支持？</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q5" value="A" required><span>避免談論相關話題，各自處理就好</span></label>
+          <label class="option"><input type="radio" name="q5" value="B"><span>單方面要求對方控制情緒，不需了解原因</span></label>
+          <label class="option"><input type="radio" name="q5" value="C"><span>多傾聽與理解身心變化，適時給予情緒支持與共同建立健康習慣</span></label>
+          <label class="option"><input type="radio" name="q5" value="D"><span>仍不確定伴侶能提供哪些支持</span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="number">6</span>經過本次衛教後，您對於在團體中認識與談論更年期健康議題的態度是？</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q6" value="A" required><span>仍感到抗拒與排斥</span></label>
+          <label class="option"><input type="radio" name="q6" value="B"><span>雖仍有部分害羞，但較能正視這是正常的健康議題並願意學習</span></label>
+          <label class="option"><input type="radio" name="q6" value="C"><span>能夠坦然面對，並願意將所學應用於生活中</span></label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <span class="count" id="count">已作答 0／6 題</span>
+        <button id="submit" type="submit" disabled>送出後測</button>
+      </div>
+    </form>
+
+    <section class="result" id="result" aria-live="polite">
+      <h2>後測已完成</h2>
+      <p>感謝您的作答。您可以下載本次的回答紀錄，供衛教活動使用。</p>
+      <div class="result-actions">
+        <button type="button" id="download">下載回答紀錄</button>
+        <button type="button" class="secondary" id="print">列印問卷</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('survey');
+    const count = document.getElementById('count');
+    const progress = document.getElementById('progress');
+    const submit = document.getElementById('submit');
+    const result = document.getElementById('result');
+    const questions = ['q1','q2','q3','q4','q5','q6'];
+
+    function getAnswers() {
+      const data = new FormData(form);
+      return Object.fromEntries(questions.map((q, i) => [i + 1, data.get(q) || '']));
+    }
+
+    function updateProgress() {
+      const answers = getAnswers();
+      const completed = Object.values(answers).filter(Boolean).length;
+      count.textContent = `已作答 ${completed}／6 題`;
+      progress.style.width = `${completed / 6 * 100}%`;
+      submit.disabled = completed !== 6;
+    }
+
+    form.addEventListener('change', updateProgress);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      localStorage.setItem('menopause-posttest', JSON.stringify(getAnswers()));
+      result.classList.add('show');
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('download').addEventListener('click', () => {
+      const payload = {
+        questionnaire: '更年期健康衛教「後測」問卷',
+        completedAt: new Date().toISOString(),
+        answers: getAnswers()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '更年期健康衛教後測回答.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('print').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
